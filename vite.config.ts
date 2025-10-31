@@ -4,8 +4,21 @@ import compression from 'vite-plugin-compression'
 import imageMin from 'vite-plugin-imagemin'
 
 const DEFAULT_PLUGINS: PluginOption = [
-  react()
+  react(),
+  imageMin({
+    optipng: {
+      optimizationLevel: 7,
+    },
+    mozjpeg: {
+      quality: 20,
+    },
+    pngquant: {
+      quality: [0.8, 0.9],
+      speed: 4,
+    },
+  }),
 ]
+
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
