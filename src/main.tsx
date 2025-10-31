@@ -1,6 +1,6 @@
 'use client'
-import React, { useMemo } from 'react'
-import { inject } from '@vercel/analytics'
+import React, { useMemo, useState, useEffect } from 'react'
+// import { inject } from '@vercel/analytics'
 import ReactDOM from 'react-dom/client'
 import { App } from './app.tsx'
 import './global.css'
@@ -24,21 +24,35 @@ import '@solana/wallet-adapter-react-ui/styles.css'
 // a small provider wrapper component so wallets and endpoint are computed
 // inside a component and the Wallet adapters work as expected.
 const RootProviders: React.FC = () => {
-  // The network can be set to 'devnet', 'testnet', or 'mainnet-beta'.
+   const [isClient, setIsClient] = useState(false);
+
+   useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   const network = WalletAdapterNetwork.Devnet;
+  const endpoint = useMemo(() => {
+    if (isClient) {
+      return clusterApiUrl(network);
+    }
+    return null;
+  }, [network, isClient]);
 
-  // You can also provide a custom RPC endpoint.
-  const endpoint = useMemo(() => clusterApiUrl(network), [network]);
+  const wallets = useMemo(() => {
+    if (isClient) {
+      return [
+        new PhantomWalletAdapter(),
+        new SolflareWalletAdapter({ network }),
+        new TorusWalletAdapter(),
+        new LedgerWalletAdapter(),
+      ];
+    }
+    return [];
+  }, [network, isClient]);
 
-  const wallets = useMemo(
-    () => [
-      new PhantomWalletAdapter(),
-      new SolflareWalletAdapter({ network }),
-      new TorusWalletAdapter(),
-      new LedgerWalletAdapter(),
-    ],
-    [network]
-  );
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <ConnectionProvider endpoint={endpoint}>
@@ -51,7 +65,7 @@ const RootProviders: React.FC = () => {
   );
 }
 
-inject()
+// inject()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
