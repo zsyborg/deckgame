@@ -5,8 +5,8 @@ export default defineMonster({
   level: 5,
   goldBounty: 15,
   stats: {
-    maxHealth: 6,
-    health: 6,
+    maxHealth: 36,
+    health: 26,
     attack: 12,
     defense: 3,
   },
