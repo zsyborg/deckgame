@@ -1,0 +1,9 @@
+{
+  "version": "0.2",
+  "ignorePaths": [],
+  "dictionaryDefinitions": [],
+  "dictionaries": [],
+  "words": ["Berzerker", "clsx", "deckbuilder", "firebolt", "janky", "webp", "xstate"],
+  "ignoreWords": [],
+  "import": []
+}
