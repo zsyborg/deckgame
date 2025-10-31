@@ -1,3 +1,5 @@
+'use client'
+
 import { useMachine } from '@xstate/react'
 import { motion, AnimatePresence } from 'motion/react'
 import { appMachine } from './machines/app-machine/app-machine.ts'

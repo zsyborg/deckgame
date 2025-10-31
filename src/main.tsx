@@ -1,3 +1,4 @@
+'use client'
 import React, { useMemo } from 'react'
 import { inject } from '@vercel/analytics'
 import ReactDOM from 'react-dom/client'

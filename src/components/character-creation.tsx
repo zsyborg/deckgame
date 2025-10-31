@@ -1,3 +1,5 @@
+'use client'
+
 import { type SyntheticEvent } from 'react'
 import { useMachine } from '@xstate/react'
 import { appMachine } from '../machines/app-machine/app-machine'
