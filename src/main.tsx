@@ -8,9 +8,7 @@ import { ConnectionProvider, WalletProvider } from '@solana/wallet-adapter-react
 import { WalletAdapterNetwork } from '@solana/wallet-adapter-base';
 import {
   PhantomWalletAdapter,
-  LedgerWalletAdapter,
   SolflareWalletAdapter,
-  TorusWalletAdapter
 } from '@solana/wallet-adapter-wallets';
 import {
   WalletModalProvider,
@@ -43,8 +41,6 @@ const RootProviders: React.FC = () => {
       return [
         new PhantomWalletAdapter(),
         new SolflareWalletAdapter({ network }),
-        new TorusWalletAdapter(),
-        new LedgerWalletAdapter(),
       ];
     }
     return [];
