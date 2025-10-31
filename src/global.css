@@ -13,6 +13,9 @@
   --spacing-500: 2.5rem;
 
   /** Sizing tokens */
+
+  --size-50: 0.5rem;
+  --size-75: 0.7rem;
   --size-100: 1rem;
   --size-150: 1.5rem;
   --size-200: 2rem;
@@ -104,8 +107,8 @@
   --anim-easing-100: ease-in-out;
 
   /** Shared component tokens */
-  --card-width: 11.25rem;
-  --card-height: 17.5rem;
+  --card-width: 9.25rem;
+  --card-height: 15.5rem;
 
   /** Font family tokens */
   --font-primary: 'Merriweather Sans', sans-serif;
@@ -143,6 +146,10 @@
 
 html {
   font-family: var(--font-primary);
+}
+
+body{
+  overflow-x: hidden;
 }
 
 body,

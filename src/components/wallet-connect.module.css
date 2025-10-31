@@ -1,0 +1,24 @@
+
+.row{
+  width: 100vw;
+  float: left;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  background-color: orange;
+}
+
+
+.mt-1{
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.mt-2{
+  /* margin-top: 20px; */
+  margin-bottom: 30px;
+  font-size: 16pt;
+}

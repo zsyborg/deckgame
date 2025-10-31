@@ -6,6 +6,10 @@ import css from './character-creation.module.css'
 import { resolveModules } from '../helpers/vite'
 import { Stack } from './stack'
 
+import { useState } from 'react'
+import { useWallet } from '@solana/wallet-adapter-react';
+import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
+
 const PLAYER_PORTRAIT_MODULES = import.meta.glob('../images/player-portraits/*.(png|webp)', {
   eager: true,
 })
@@ -31,15 +35,27 @@ export function CharacterCreation({
     onCreate(json)
   }
 
+  const [loadingWall, setLoadingWal] = useState(false)
+  let { publicKey, connected } = useWallet();
+  const [IsNotHolder, setIsNotHolder] = useState(true)
+  const [IsHolder, setIstHolder] = useState(true)
+
+
   return (
     <div>
       <form onSubmit={handleSubmit} className={css['form']}>
         <Stack>
-          <h1>Create your character</h1>
-
+          <div className={css['row']} style={{width:"100%"}}>
+            <div style={{width:"100%"}}>
+              <h1>Create your character</h1>
+            </div>
+            <div>
+                  <WalletMultiButton />
+            </div>
+          </div>
           <div className={css['input-ctrl']}>
             <label htmlFor="character-name" className={css['input-label']}>
-              Character name
+              Enter your character's name
             </label>
             <input
               className={css['input']}
@@ -69,7 +85,7 @@ export function CharacterCreation({
           </div>
 
           <fieldset className={css['character-portrait-fieldset']}>
-            <legend className={css['input-label']}>Character portrait</legend>
+            {/* <legend className={css['mt-2']}>Character portrait</legend> */}
 
             {PLAYER_PORTRAITS.map((portrait, index) => {
               return (
@@ -88,7 +104,7 @@ export function CharacterCreation({
             })}
           </fieldset>
 
-          <Button type="submit">Create character</Button>
+          <Button type="submit">Start Battling</Button>
         </Stack>
       </form>
     </div>

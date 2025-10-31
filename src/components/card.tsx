@@ -55,7 +55,7 @@ export function Card({
             {stats?.attack ? (
               <>
                 <StatIcon src={swordIcon} />
-                <StatVal>{stats.attack}</StatVal>
+                <StatVal className={css['attack-val']}>{stats.attack}</StatVal>
               </>
             ) : null}
           </StatsRow>

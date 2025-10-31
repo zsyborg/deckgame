@@ -14,8 +14,8 @@
 
 .stat-icon {
   border-radius: var(--rounding-100);
-  min-width: var(--size-150);
-  height: var(--size-150);
+  min-width: var(--size-100);
+  height: var(--size-100);
   box-shadow: 0 2px 3px -1px var(--color-stone-900);
 }
 
@@ -24,9 +24,10 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--rounding-100);
-  background-color: var(--color-stone-100);
-  color: var(--color-stone-700);
-  font-size: var(--font-size-300);
+  /* background-color: var(--color-stone-100); */
+  /* color: var(--color-stone-700); */
+  color: var(--color-accent);
+  font-size: var(--font-size-400);
   padding: var(--spacing-100) 0;
   font-weight: bold;
   min-width: var(--size-150);

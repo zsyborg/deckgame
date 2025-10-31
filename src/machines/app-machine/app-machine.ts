@@ -191,6 +191,47 @@ export const appMachine = setup({
     events: {} as AppMachineEvent,
   },
   actions: {
+    // Notify external service that a new round has started and update score
+    notifyNewRound: ({ context }) => {
+      try {
+        console.log('New round started')
+
+        const endpoint = (import.meta as any).env?.VITE_SCORE_ENDPOINT || '/api/score'
+
+        const payload: any = {
+          player: {
+            name: context.game.player.characterName,
+            gold: context.game.player.gold,
+          },
+          // include info about the last defeated monster if present
+          lastDefeatedMonster: context.game.lastDefeatedMonster
+            ? {
+                id: context.game.lastDefeatedMonster.id,
+                name: context.game.lastDefeatedMonster.name,
+                goldBounty: context.game.lastDefeatedMonster.goldBounty,
+              }
+            : undefined,
+          timestamp: Date.now(),
+        }
+
+        // Fire-and-forget POST request. Any errors are logged to console.
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error(`Status ${res.status}`)
+            return res.json().catch(() => ({}))
+          })
+          .then((data) => console.log('Score update response', data))
+          .catch((err) => console.error('Failed to update score', err))
+      } catch (err) {
+        // Ensure any unexpected error doesn't break the machine
+        // eslint-disable-next-line no-console
+        console.error('notifyNewRound error', err)
+      }
+    },
     applyCardEffects: assign({
       game: ({ context }) => {
         context.game?.monster?.sfx?.damage.play()
@@ -510,7 +551,7 @@ export const appMachine = setup({
       },
     },
     NewRound: {
-      entry: ['discardCurrentHand', 'getNextMonster', 'createDrawPile'],
+      entry: ['notifyNewRound', 'discardCurrentHand', 'getNextMonster', 'createDrawPile'],
       always: ['Surveying'],
     },
     Surveying: {
