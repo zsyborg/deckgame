@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => {
         Buffer: ['buffer', 'Buffer'],
       },
     }
-  },
+  }
 
 
   return {
