@@ -12,8 +12,13 @@ export default defineConfig(({ mode }) => {
   if (mode === 'production') {
     return {
       plugins: [...DEFAULT_PLUGINS, compression()],
+      define: {
+        global: 'window',
+        Buffer: ['buffer', 'Buffer'],
+      },
     }
-  }
+  },
+
 
   return {
     plugins: DEFAULT_PLUGINS,
