@@ -44,7 +44,7 @@ export function CharacterCreation({
 
 
   return (
-    <div>
+    <div className={css['backy']}>
       <form onSubmit={handleSubmit} className={css['form']}>
         <Stack>
           <div className={css['row']} style={{width:"100%"}}>

@@ -233,7 +233,10 @@ export function Core() {
                 )
               })}
             </div>
+            <p style={{color:"white"}}>
+
             Current hand with {context.game.currentHand.length} cards
+            </p>
           </Stack>
         </Stack>
 
@@ -249,7 +252,11 @@ export function Core() {
               )
             })}
           </Deck>
-          <div>Discard pile with {context.game.discardPile.length} cards</div>
+          <div>
+            <p style={{color:"white"}}>
+                Discard pile with {context.game.discardPile.length} cards
+            </p>
+        </div>
         </Stack>
 
         <AnimatePresence
@@ -288,7 +295,7 @@ export function Core() {
               )
             })}
           </Deck>
-          <div>Draw pile with {context.game.drawPile.length} cards</div>
+          <div style={{color:"white"}}>Draw pile with {context.game.drawPile.length} cards</div>
         </Stack>
       </div>
 

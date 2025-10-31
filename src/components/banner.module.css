@@ -11,7 +11,7 @@
 .banner-content {
   font-weight: 700;
   text-align: center;
-  color: var(--color-stone-700);
+  color: var(--color-stone-50);
   font-family: var(--font-secondary);
   font-size: var(--font-size-400);
 }
