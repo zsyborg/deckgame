@@ -16,34 +16,6 @@ import * as splToken from '@solana/spl-token'
 import { Transaction, SystemProgram, Keypair, Connection, clusterApiUrl } from '@solana/web3.js';
     import * as buffer from "buffer";
     window.Buffer = buffer.Buffer;
-import { 
-  createSolanaRpc,
-  createSolanaRpcSubscriptions,
-  address, 
-  pipe,
-  createTransactionMessage,
-  setTransactionMessageFeePayerSigner,
-  setTransactionMessageLifetimeUsingBlockhash,
-  appendTransactionMessageInstruction,
-  signTransactionMessageWithSigners,
-  sendAndConfirmTransactionFactory,
-  airdropFactory,
-  lamports,
-  getSignatureFromTransaction,
-  createKeyPairFromBytes,
-  createSignerFromKeyPair,
-  isSolanaError,
-  SOLANA_ERROR__BLOCK_HEIGHT_EXCEEDED,
-  signAndSendTransactionMessageWithSigners
-} from '@solana/kit';
-
-import { 
-  TOKEN_PROGRAM_ADDRESS,
-  fetchToken,
-  getTransferInstruction,
-  findAssociatedTokenPda,
-  getCreateAssociatedTokenIdempotentInstruction
-} from '@solana-program/token';
 
 
 globalThis.Buffer = Buffer
@@ -82,15 +54,7 @@ export function CharacterCreation({
   const owner = new web3.PublicKey("pipXEtFz2B3NKu5XiJKr67fJkPWvQKxyHwPKrv3tWnN");
   const mintacc = new web3.PublicKey("HVgh1R3DFARPrqmH15dZfxB4eMKrX2oaR4mjcTwdmZDg");
   const programid = new web3.PublicKey("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
-  (async () => {
-    // const account = await solana.getTokenAccountsByOwner(owner, {mint: mintacc});
-    // const account1 = await solana.getTokenLargestAccounts(mintacc);
-    // const acc = await solana.getProgramAccounts(owner)
-      // console.log(account.value[0].pubkey.toString());
-      // console.log(account1.value[0].uiAmount);
-      // console.log(acc)
-  })()
-
+  
   const rpcEndpoint = 'https://api.devnet.solana.com';
   const solanaConnection = new web3.Connection(rpcEndpoint);
   const wallet = "pipXEtFz2B3NKu5XiJKr67fJkPWvQKxyHwPKrv3tWnN0;"
@@ -103,9 +67,9 @@ export function CharacterCreation({
 
 
   const heliushttp = "https://devnet.helius-rpc.com/?api-key=94bbbe48-ef56-48fb-86df-20f564aead0f"
-  const rpc = createSolanaRpc(heliushttp)
 
-  const recipientPublicKey = new web3.PublicKey("5inzPvtcS6jnyss9ZTfRbp34Jy5ySM1Lq8fVYMaywfph")
+  // const recipientPublicKey = new web3.PublicKey("5inzPvtcS6jnyss9ZTfRbp34Jy5ySM1Lq8fVYMaywfph")
+  const recipientPublicKey = publicKey
   const senderWallet = web3.Keypair.fromSecretKey(senderPrivateKey)
 
 

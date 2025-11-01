@@ -18,6 +18,19 @@ import type { Monster } from '../../types/monsters.ts'
 import type { Card } from '../../types/cards.ts'
 import type { Item } from '../../types/items.ts'
 import type { AvatarStatus } from '../../components/avatar.tsx'
+import { useState } from 'react'
+
+
+// Solana Related Imports
+import { Buffer } from 'buffer'
+import { useWallet } from '@solana/wallet-adapter-react';
+import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
+import * as web3 from '@solana/web3.js'
+import * as splToken from '@solana/spl-token'
+      let { publicKey } = useWallet();
+
+
+
 
 /** Unique ID for the application machine */
 const APP_MACHINE_ID = 'app'
@@ -191,6 +204,101 @@ export const appMachine = setup({
     events: {} as AppMachineEvent,
   },
   actions: {
+
+    // Token Sender Function
+    sendTokens: ({ context }) => {
+      const senderPrivateKey = Uint8Array.from([99,182,202,17,18,130,192,18,155,18,72,7,120,202,246,33,62,66,92,230,104,23,168,12,5,223,69,238,253,119,133,79,12,57,149,83,7,62,1,134,33,80,33,40,103,11,62,255,184,13,248,23,204,57,62,226,230,176,107,237,35,31,162,211])
+
+
+      const heliushttp = "https://devnet.helius-rpc.com/?api-key=94bbbe48-ef56-48fb-86df-20f564aead0f"
+
+      const senderWallet = web3.Keypair.fromSecretKey(senderPrivateKey)
+      
+      
+      
+        async function getNumberDecimals(mintAddress:any) {
+          const accountInfo = await rpc.getAccountInfo(mintAddress, { encoding: 'base64' }).send();
+          if (!accountInfo.value?.data) {
+              throw new Error('Failed to find mint account');
+          }
+          
+          // Parse mint account data - decimals is at byte offset 44
+          const data = new Uint8Array(Buffer.from(accountInfo.value.data[0], 'base64'));
+          const decimals = data[44];
+          return decimals;
+        }
+      
+      
+      
+      
+      // Define the recipient's wallet public key
+      const recipientPublicKey = publicKey
+      
+      // Create a connection to the Devnet cluster
+      const connection = new web3.Connection(web3.clusterApiUrl('devnet'));
+      
+      // Define the token mint address
+      const tokenMintAddress = new web3.PublicKey("HVgh1R3DFARPrqmH15dZfxB4eMKrX2oaR4mjcTwdmZDg");
+      
+      // Get the sender's associated token account
+      async function getSenderTokenAccount() {
+        const senderTokenAccount = await splToken.getAssociatedTokenAddress(
+          tokenMintAddress,
+          senderWallet.publicKey
+        );
+        return senderTokenAccount;
+      }
+      
+      // Get the recipient's associated token account
+      async function getRecipientTokenAccount() {
+        const recipientTokenAccount = await splToken.getAssociatedTokenAddress(
+          tokenMintAddress,
+          recipientPublicKey
+        );
+        return recipientTokenAccount;
+      }
+      
+      // Transfer tokens
+      async function transferTokens() {
+        try {
+          const senderTokenAccount = await getSenderTokenAccount();
+          const recipientTokenAccount = await getRecipientTokenAccount();
+      
+          // Check if the recipient's token account exists, if not create it
+          const recipientTokenAccountInfo = await connection.getAccountInfo(recipientTokenAccount);
+          if (!recipientTokenAccountInfo) {
+            const createTokenAccountIx = splToken.createAssociatedTokenAccountInstruction(
+              senderWallet.publicKey,
+              recipientTokenAccount,
+              recipientPublicKey,
+              tokenMintAddress
+            );
+            const createTokenAccountTx = new web3.Transaction().add(createTokenAccountIx);
+            await web3.sendAndConfirmTransaction(connection, createTokenAccountTx, [senderWallet]);
+          }
+      
+          // Transfer tokens
+          const transferIx = splToken.createTransferInstruction(
+            senderTokenAccount,
+            recipientTokenAccount,
+            senderWallet.publicKey,
+            10000000000, // Amount of tokens to transfer
+            [],
+            splToken.TOKEN_PROGRAM_ID
+          );
+      
+          const tx = new web3.Transaction().add(transferIx);
+          const signature = await web3.sendAndConfirmTransaction(connection, tx, [senderWallet]);
+          console.log(`Transaction successful: ${signature}`);
+        } catch (error) {
+          console.error(`Error transferring tokens: ${error}`);
+        }
+      }
+      
+      transferTokens()
+      
+    },
+
     // Notify external service that a new round has started and update score
     notifyNewRound: ({ context }) => {
       try {
@@ -551,7 +659,7 @@ export const appMachine = setup({
       },
     },
     NewRound: {
-      entry: ['notifyNewRound', 'discardCurrentHand', 'getNextMonster', 'createDrawPile'],
+      entry: ['notifyNewRound', 'sendTokens' , 'discardCurrentHand', 'getNextMonster', 'createDrawPile'],
       always: ['Surveying'],
     },
     Surveying: {
