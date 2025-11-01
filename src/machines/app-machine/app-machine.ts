@@ -23,11 +23,8 @@ import { useState } from 'react'
 
 // Solana Related Imports
 import { Buffer } from 'buffer'
-import { useWallet } from '@solana/wallet-adapter-react';
-import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
 import * as web3 from '@solana/web3.js'
 import * as splToken from '@solana/spl-token'
-      let { publicKey } = useWallet();
 
 
 
@@ -126,6 +123,7 @@ async function prefetchAssets() {
 
 /** Context for the app-machine */
 export type AppMachineContext = {
+  publicKey?: any
   assets: {
     characterClasses: Array<CharacterClass>
     cards: Array<Card>
@@ -202,6 +200,7 @@ export const appMachine = setup({
   types: {
     context: {} as AppMachineContext,
     events: {} as AppMachineEvent,
+    input: {} as { publicKey?: any },
   },
   actions: {
 
@@ -232,7 +231,7 @@ export const appMachine = setup({
       
       
       // Define the recipient's wallet public key
-      const recipientPublicKey = publicKey
+      const recipientPublicKey = context.publicKey
       
       // Create a connection to the Devnet cluster
       const connection = new web3.Connection(web3.clusterApiUrl('devnet'));
@@ -581,7 +580,8 @@ export const appMachine = setup({
 }).createMachine({
   id: APP_MACHINE_ID,
   initial: 'LoadingAssets',
-  context: {
+  context: ({ input }) => ({
+    publicKey: input.publicKey,
     assets: {
       characterClasses: CHARACTER_CLASSES,
       cards: CARDS,
@@ -620,7 +620,7 @@ export const appMachine = setup({
       discardPile: [],
       drawPile: [],
     },
-  },
+  }),
   states: {
     LoadingAssets: {
       invoke: {

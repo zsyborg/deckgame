@@ -24,11 +24,14 @@ import { getItem } from './helpers/item.ts'
 import css from './app.module.css'
 import { Banner } from './components/banner.tsx'
 import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
-
+import { useWallet } from '@solana/wallet-adapter-react';
 
 
 export function Core() {
-  const [{ context, value }, send] = useMachine(appMachine)
+  const { publicKey } = useWallet()
+  const [{ context, value }, send] = useMachine(appMachine, {
+    input: { publicKey },
+  })
 
 
   if (value === 'LoadingAssets') {
@@ -38,6 +41,7 @@ export function Core() {
   if (value === 'CharacterCreation') {
     return (
       <CharacterCreation
+        context={context}
         onCreate={(formData) => {
           send({
             type: 'CREATE_CHARACTER',

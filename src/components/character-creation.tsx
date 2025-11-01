@@ -30,10 +30,11 @@ const PLAYER_PORTRAITS = resolveModules<string>(PLAYER_PORTRAIT_MODULES)
 /** UI view for character creation */
 export function CharacterCreation({
   onCreate,
+  context,
 }: {
   onCreate: (data: Record<string, FormDataEntryValue>) => void
+  context: any
 }) {
-  const [{ context }] = useMachine(appMachine)
 
   /** Handler for the form submit event */
   const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
@@ -47,7 +48,7 @@ export function CharacterCreation({
   }
 
   const [loadingWall, setLoadingWal] = useState(false)
-  let { publicKey, connected } = useWallet();
+  let { publicKey } = useWallet();
   const [IsNotHolder, setIsNotHolder] = useState(true)
   const [IsHolder, setIstHolder] = useState(true)
   const solana = new web3.Connection("https://devnet.helius-rpc.com/?api-key=94bbbe48-ef56-48fb-86df-20f564aead0f");
