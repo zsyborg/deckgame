@@ -1,4 +1,5 @@
 'use client'
+import './polyfills.ts'
 import React, { useMemo, useState, useEffect } from 'react'
 // import { inject } from '@vercel/analytics'
 import ReactDOM from 'react-dom/client'
@@ -64,7 +65,7 @@ const RootProviders: React.FC = () => {
 // inject()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
+  // <React.StrictMode>
     <RootProviders />
-  </React.StrictMode>
+  // </React.StrictMode>
 )
