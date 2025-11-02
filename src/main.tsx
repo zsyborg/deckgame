@@ -2,7 +2,7 @@
 import './polyfills.ts'
 import React, { useMemo, useState, useEffect } from 'react'
 import { inject } from '@vercel/analytics'
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/react"
 import ReactDOM from 'react-dom/client'
 import { App } from './app.tsx'
 import './global.css'
