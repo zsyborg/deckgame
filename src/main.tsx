@@ -1,7 +1,8 @@
 'use client'
 import './polyfills.ts'
 import React, { useMemo, useState, useEffect } from 'react'
-// import { inject } from '@vercel/analytics'
+import { inject } from '@vercel/analytics'
+import { Analytics } from "@vercel/analytics/next"
 import ReactDOM from 'react-dom/client'
 import { App } from './app.tsx'
 import './global.css'
@@ -55,6 +56,7 @@ const RootProviders: React.FC = () => {
     <ConnectionProvider endpoint={endpoint}>
       <WalletProvider wallets={wallets} autoConnect>
         <WalletModalProvider>
+          <Analytics/>
           <App />
         </WalletModalProvider>
       </WalletProvider>
@@ -62,7 +64,7 @@ const RootProviders: React.FC = () => {
   );
 }
 
-// inject()
+inject()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   // <React.StrictMode>
